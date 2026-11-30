@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 112 356 358" fill="none" aria-hidden="true">
+  <g stroke="#ffffff" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- arcos de fundo, ideia de acolhimento -->
+    <path d="M60 300a170 170 0 0 1 340 0" stroke-opacity=".13"/>
+    <path d="M100 300a130 130 0 0 1 260 0" stroke-opacity=".1"/>
+
+    <!-- poltrona da esquerda, de perfil, voltada para a direita -->
+    <path d="M96 404v-34a26 26 0 0 1 26-26h18"/>
+    <path d="M96 370c-14 0-22-12-22-28v-56a22 22 0 0 1 44 0v56"/>
+    <path d="M96 404h74a12 12 0 0 0 12-12v-10a12 12 0 0 0-12-12h-48a26 26 0 0 0-26 26Z"/>
+    <path d="M110 404v36M170 404v36"/>
+
+    <!-- poltrona da direita, espelhada -->
+    <path d="M364 404v-34a26 26 0 0 0-26-26h-18"/>
+    <path d="M364 370c14 0 22-12 22-28v-56a22 22 0 0 0-44 0v56"/>
+    <path d="M364 404h-74a12 12 0 0 1-12-12v-10a12 12 0 0 1 12-12h48a26 26 0 0 1 26 26Z"/>
+    <path d="M350 404v36M290 404v36"/>
+
+    <!-- mesa baixa entre elas -->
+    <path d="M196 428h68"/>
+    <path d="M206 428v22M254 428v22"/>
+
+    <!-- planta discreta ao fundo -->
+    <path d="M230 300v-46"/>
+    <path d="M230 262c-20-4-29-20-26-38 18 1 29 17 26 38Z"/>
+    <path d="M230 270c18-8 25-24 20-42-18 5-26 22-20 42Z"/>
+    <path d="M216 300h28l-4 26h-20Z"/>
+  </g>
+
+  <g stroke="#D8C47F" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round">
+    <path d="M214 452h32"/>
+  </g>
+</svg>
