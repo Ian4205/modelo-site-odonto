@@ -76,6 +76,47 @@
   window.addEventListener('scroll',pedeN,{passive:true});
   ativo();
 
+
+  // paralaxe: a imagem anda mais devagar que a rolagem
+  var camadas = [];
+  document.querySelectorAll('.painel .foto,.retrato .foto').forEach(function(el){
+    camadas.push({el:el, caixa:el.parentElement, forca:0.14});
+  });
+  var tira = document.querySelector('.tira');
+  var trilho = document.querySelector('.trilho');
+
+  var pedeP=false;
+  function paralaxe(){
+    pedeP=false;
+    var h = window.innerHeight;
+    for(var i=0;i<camadas.length;i++){
+      var c = camadas[i], r = c.caixa.getBoundingClientRect();
+      if(r.bottom < -200 || r.top > h + 200) continue;
+      // -1 quando a caixa esta entrando, +1 quando esta saindo
+      var p = ((r.top + r.height/2) - h/2) / (h/2 + r.height/2);
+      if(p < -1) p = -1; if(p > 1) p = 1;
+      c.el.style.transform = 'translate3d(0,' + (p * c.forca * r.height).toFixed(1) + 'px,0)';
+    }
+    if(tira && trilho){
+      var rt = trilho.getBoundingClientRect();
+      if(rt.bottom > -200 && rt.top < h + 200){
+        var q = ((rt.top + rt.height/2) - h/2) / (h/2 + rt.height/2);
+        if(q < -1) q = -1; if(q > 1) q = 1;
+        var meio = tira.scrollWidth / 2;
+        var desloc = -meio/2 - q * (meio/2);
+        tira.style.transform = 'translate3d(' + desloc.toFixed(1) + 'px,0,0)';
+      }
+    }
+  }
+  function pedeParalaxe(){ if(!pedeP){ pedeP=true; requestAnimationFrame(paralaxe); } }
+
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    window.addEventListener('scroll', pedeParalaxe, {passive:true});
+    window.addEventListener('resize', pedeParalaxe);
+    window.addEventListener('load', pedeParalaxe);
+    paralaxe();
+  }
+
   // rede de seguranca: se algo der errado, nada fica escondido
   setTimeout(function(){falta.forEach(function(e){e.classList.add('on');});falta.length=0;},4000);
 })();
