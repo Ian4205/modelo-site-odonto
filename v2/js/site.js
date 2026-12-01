@@ -58,7 +58,9 @@
   }
 
   /* ---------- revelar por posicao ---------- */
-  var alvos = [].slice.call(document.querySelectorAll(".ent,.rev,.rev-c,.linha>span"));
+  /* a capa inteira entra de uma vez, cada peca no seu atraso */
+  document.querySelectorAll(".capa .ent,.capa .linha>span").forEach(function(el){ el.classList.add("vai"); });
+  var alvos = [].slice.call(document.querySelectorAll(".ent:not(.vai),.rev,.rev-c,.linha>span:not(.vai)"));
   function revelar(){
     var h = window.innerHeight;
     for (var i = alvos.length - 1; i >= 0; i--) {
