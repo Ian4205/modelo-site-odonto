@@ -488,3 +488,39 @@ h1,h2,h3,.lead,.cap-t{text-wrap:balance}
 }
 .clinica h2{font-size:clamp(2.3rem,4.5vw,4.5rem)}
 h2 em.ser{display:inline-block;text-wrap:balance}
+
+/* ===== números: faixa logo abaixo da capa, número e texto lado a lado ===== */
+.faixa-num{padding:clamp(34px,3.6vw,52px) 0;border-bottom:1px solid var(--linha)}
+.faixa-num .nums{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.faixa-num .nums li{flex-direction:row;align-items:center;gap:16px}
+.faixa-num .vl{flex:0 0 auto;font-size:clamp(2.5rem,4.2vw,3.9rem)}
+.faixa-num .rt{margin:0;max-width:15ch;font-size:14px;line-height:1.4;text-wrap:balance}
+@media (min-width:900px){
+  .faixa-num .nums{grid-template-columns:repeat(4,1fr);gap:0}
+  .faixa-num .nums li{padding:4px clamp(18px,2.4vw,40px);border-left:1px solid var(--linha)}
+  .faixa-num .nums li:first-child{padding-left:0;border-left:0}
+  .faixa-num .nums li:last-child{padding-right:0}
+}
+/* a seção seguinte já tem a faixa como respiro */
+.faixa-num+.clinica{padding-top:clamp(64px,7vw,120px)}
+
+/* ===== foto presa mais baixa, texto ganha peso ===== */
+@media (min-width:900px){
+  .hist{grid-template-columns:4.3fr 6fr}
+  .hist-midia{top:calc(50svh - min(30svh,270px) + 30px);height:min(60svh,540px);min-height:400px;max-height:none}
+  .cap-t{font-size:clamp(30px,3.6vw,50px)}
+  .cap-x{font-size:clamp(17px,1.35vw,19px)}
+}
+@media (max-width:899px){
+  .faixa-num{padding:22px 0 26px}
+  .faixa-num .nums{grid-template-columns:1fr;gap:0}
+  .faixa-num .nums li{display:grid;grid-template-columns:4.6ch 1fr;align-items:center;gap:14px;
+    padding:14px 0;border-top:1px solid var(--linha)}
+  .faixa-num .nums li:first-child{border-top:0}
+  .faixa-num .vl{font-size:clamp(2.3rem,10vw,2.8rem)}
+  .faixa-num .rt{max-width:none;font-size:15px}
+}
+@media (max-width:899px){
+  .faixa-num .nums li{grid-template-columns:100px 1fr}
+}
+@media (max-width:820px){ .capa{padding-bottom:36px} }
