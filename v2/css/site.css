@@ -432,3 +432,59 @@ p{margin:0 0 1em}
       rgba(251,250,247,0) 0%,rgba(251,250,247,0) calc(76px + 9svh),
       rgba(251,250,247,.86) calc(76px + 20svh),var(--papel) calc(76px + 28svh))}
 }
+
+/* ===== A clínica: foto presa + capítulos que rolam ===== */
+.hist{margin-top:clamp(48px,5vw,80px)}
+.hist-caps{list-style:none;margin:0;padding:0}
+.cap-rot{display:flex;align-items:center;gap:12px;margin:0;font-size:11px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.24em;color:var(--cinza)}
+.cap-rot i{font-style:normal;font-family:"Newsreader",Georgia,serif;font-size:15px;
+  letter-spacing:0;color:var(--latao)}
+.cap-t{margin-top:18px;font-weight:300;letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(28px,3.4vw,46px);max-width:17ch}
+.cap-x{margin:20px 0 0;max-width:46ch;color:rgba(22,33,30,.74);font-size:clamp(16.5px,1.3vw,18px);line-height:1.68}
+.cap-foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;margin-bottom:26px}
+.cap+.cap{margin-top:64px}
+.hist-midia{display:none}
+
+@media (min-width:900px){
+  .hist{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(48px,6vw,104px);align-items:start}
+  .hist-midia{display:block;position:sticky;top:104px;height:calc(100svh - 148px);max-height:780px;min-height:460px}
+  .hist-quadro{position:relative;height:100%;border-radius:30px;overflow:hidden;
+    background:var(--salvia-c);box-shadow:0 40px 80px -50px rgba(16,46,37,.55)}
+  .hist-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transform:scale(1.09);
+    transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
+  .hist-quadro img.on{opacity:1;transform:scale(1)}
+  .hist-quadro::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;pointer-events:none;
+    background:linear-gradient(to top,rgba(16,46,37,.72),rgba(16,46,37,0))}
+  .hist-pe{position:absolute;left:26px;right:26px;bottom:24px;z-index:2;display:flex;
+    align-items:center;justify-content:space-between;gap:16px;color:#fff;
+    font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.22em}
+  .hist-leg{transition:opacity .35s}
+  .hist-cont{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.6)}
+  .hist-cont b{font-weight:500;color:#fff}
+  .hist-barra{display:block;width:64px;height:2px;background:rgba(255,255,255,.28);overflow:hidden;border-radius:2px}
+  .hist-barra i{display:block;height:100%;width:100%;background:var(--latao-c);
+    transform:scaleX(.33);transform-origin:left;transition:transform .25s linear}
+  .cap{min-height:min(66svh,620px);display:flex;flex-direction:column;justify-content:center;
+    opacity:.26;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+  .cap.on{opacity:1}
+  .cap+.cap{margin-top:0}
+  .cap:first-child{min-height:calc(min(66svh,620px) - 60px);justify-content:flex-start;padding-top:10svh}
+  .cap-foto{display:none}
+  .cap .cap-t{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .cap:not(.on) .cap-t{transform:translateX(-10px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hist-quadro img{transition:opacity .2s;transform:none!important}
+  .cap{transition:none}
+}
+/* titulos sem palavra solta na ultima linha */
+h1,h2,h3,.lead,.cap-t{text-wrap:balance}
+.cap-t{max-width:20ch}
+@media (min-width:900px){
+  .hist-caps{padding-bottom:max(14svh,110px)}
+}
+.clinica h2{font-size:clamp(2.3rem,4.5vw,4.5rem)}
+h2 em.ser{display:inline-block;text-wrap:balance}

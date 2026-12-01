@@ -126,6 +126,31 @@
     });
   }
 
+  /* ---------- capitulos da clinica ---------- */
+  var caps = [].slice.call(document.querySelectorAll(".cap"));
+  var fotosH = [].slice.call(document.querySelectorAll(".hist-quadro img"));
+  var listaH = document.querySelector(".hist-caps");
+  var nH = document.getElementById("hist-n"), barraH = document.getElementById("hist-barra"),
+      legH = document.getElementById("hist-leg"), atualH = 0;
+  function historia(){
+    if (!caps.length || !fotosH.length) return;
+    var h = window.innerHeight, alvo = 0, menor = 1e9;
+    caps.forEach(function(c, i){
+      var r = c.getBoundingClientRect(), d = Math.abs((r.top + r.height/2) - h*0.5);
+      if (d < menor) { menor = d; alvo = i; }
+    });
+    var r = listaH.getBoundingClientRect();
+    var prog = (h*0.5 - r.top) / r.height;
+    if (prog < 0) prog = 0; if (prog > 1) prog = 1;
+    if (barraH) barraH.style.transform = "scaleX(" + Math.max(prog, (alvo+1)/caps.length*0.34).toFixed(3) + ")";
+    if (alvo === atualH) return;
+    atualH = alvo;
+    caps.forEach(function(c, i){ c.classList.toggle("on", i === alvo); });
+    fotosH.forEach(function(f, i){ f.classList.toggle("on", i === alvo); });
+    if (nH) nH.textContent = "0" + (alvo + 1);
+    if (legH) legH.textContent = fotosH[alvo].getAttribute("data-leg");
+  }
+
   /* ---------- barra whatsapp ---------- */
   var barra = document.querySelector(".barra-zap");
 
@@ -134,7 +159,7 @@
     pedindo = false;
     if (topo) topo.classList.toggle("desceu", window.scrollY > 24);
     if (barra) barra.classList.toggle("vai", window.scrollY > 440);
-    revelar(); checaCont(); paralaxe(); ativo();
+    revelar(); checaCont(); paralaxe(); ativo(); historia();
   }
   function aoRolar(){
     if (!pedindo) { pedindo = true; requestAnimationFrame(quadro); }
